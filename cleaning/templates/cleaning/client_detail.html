@@ -1,0 +1,30 @@
+{% extends 'cleaning/base.html' %}
+
+{% block title %}О клиенте{% endblock %}
+
+{% block content %}
+{# card — карточка с основной информацией о клиенте #}
+<div class="card mb-4">
+    <div class="card-header"><h4>{{ client.full_name }}</h4></div>
+    <div class="card-body">
+        <p><strong>Адрес:</strong> {{ client.address }}</p>
+        <p><strong>Телефон:</strong> {{ client.phone }}</p>
+        {# get_preferred_time_display — возвращает читаемое значение choices ('morning' → 'Утро') #}
+        <p><strong>Предпочтительное время:</strong> {{ client.get_preferred_time_display }}</p>
+    </div>
+</div>
+
+<h5>Заказы клиента</h5>
+<table class="table table-hover">
+    <thead><tr><th>Заказ</th><th>Бригада</th><th>Дата</th></tr></thead>
+    <tbody>
+        {% for order in client.order_set.all %}
+        <tr>
+            <td><a href="{% url 'cleaning:order_detail' order.pk %}">Заказ №{{ order.pk }}</a></td>
+            <td>{{ order.brigade }}</td>
+            <td>{{ order.date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
